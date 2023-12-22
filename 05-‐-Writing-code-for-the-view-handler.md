@@ -1,3 +1,12 @@
+# Sub-Tasks
+
+This is quite a big task, containing the following sub-tasks:
+
+- [x] Run a Web Server by using `net/http` standard package
+- [x] Writing a view template file
+- [x] Writing a function to render template by using `html/template` standard package
+- [x] Writing a view handler
+
 # Error tracking
 
 ## runtime error: invalid memory address or nil pointer dereference

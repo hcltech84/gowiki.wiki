@@ -11,7 +11,10 @@ export DBPASS="secret"
 
 ## What is a Database Handle?
 
-Let's take a look at the following code:
+In the code below, `db` is called a Database Handle. So:
+- A Database Handle is created/opened by using the `database/sql` standard package and its driver `github.com/go-sql-driver/mysql`.
+- We can use a Database Handle to interact with a Database Server.
+- A Database Handle represents a Database Connection Pool.
 
 ```go
 import (
@@ -41,13 +44,6 @@ func main() {
   defer rows.Close()
 }
 ```
-
-The example uses the standard package [database/sql](https://pkg.go.dev/database/sql) and its driver `github.com/go-sql-driver/mysql` to:
-
-1. Opens a **database handle** that represents a **connection pool**, then 
-2. executes data access operations with the database handle, ...
-3. calling a Close() method only when needed to free resource, such as those held by retrieved rows or a prepared statement. For example:
-
 
 ## Reference
 

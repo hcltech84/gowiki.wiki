@@ -1,6 +1,6 @@
 # Export environment variables
 
-Our Go code accesses the following environment variables
+Our Go code requires the following environment variables
 
 ```bash
 export DBUSER="root"

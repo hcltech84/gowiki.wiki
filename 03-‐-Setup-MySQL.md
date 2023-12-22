@@ -1,8 +1,12 @@
-# Setup MySQL
+# Start MySQL
 
 ```bash
 docker run --name database-access -p 3306:3306 -e MYSQL_ROOT_PASSWORD=secret -d mysql
+```
 
+# Create a database and sample data
+
+```
 docker exec -it database-access /bin/sh
 sh-4.4# mysql -psecret
 mysql> create database gowiki;

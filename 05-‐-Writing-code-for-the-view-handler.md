@@ -1,8 +1,6 @@
 # Error tracking
 
-## ERR01
-
-Error message: `runtime error: invalid memory address or nil pointer dereference`
+## runtime error: invalid memory address or nil pointer dereference
 
 What causes this error?
 

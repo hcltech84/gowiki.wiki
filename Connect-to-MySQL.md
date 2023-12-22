@@ -26,7 +26,7 @@ In database/sql, your code instead:
 var db *sql.DB
 db, err = sql.Open("mysql", cfg.FormatDSN())
 
-// Execute data access operations with the database handle
+// Use the database handle to execute data access operations
 rows, err := db.Query("SELECT * FROM album WHERE artist = ?", name)
 
 // Calling a Close() method to free resources

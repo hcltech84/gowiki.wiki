@@ -56,3 +56,7 @@ func loadPage(id int64) (*Page, error) {
 }
 ```
 
+# Reference:
+
+- https://pkg.go.dev/database/sql#example-DB.QueryRowContext
+

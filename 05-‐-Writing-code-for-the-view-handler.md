@@ -9,6 +9,7 @@ func loadPage(id int64) (*Page, error) {
   var p *Page
   row := db.QueryRow("SELECT id, title, body, author FROM page WHERE id = ?", id)
   err := row.Scan(p.ID, p.Title, p.Body, p.Author) // runtime error: invalid memory address or nil pointer dereference
+  // err := row.Scan(&p.ID, &p.Title, &p.Body, &p.Author) // same error
   if err != nil {
     if err == sql.ErrNoRows {
       return nil, fmt.Errorf("loadPage: No page with id %d", id)
@@ -21,7 +22,24 @@ func loadPage(id int64) (*Page, error) {
 
 Error explanation: This error means the variable `p` is a `nil` pointer.
 
-Solution
+Solution 1 (Preferred)
+
+```go
+func loadPage(id int64) (*Page, error) {
+  p := &Page{} // before: var p *Page
+  row := db.QueryRow("SELECT id, title, body, author FROM page WHERE id = ?", id)
+  err := row.Scan(&p.ID, &p.Title, &p.Body, &p.Author) // before: err := row.Scan(p.ID, p.Title, p.Body, p.Author)
+  if err != nil {
+    if err == sql.ErrNoRows {
+      return nil, fmt.Errorf("loadPage: No page with id %d", id)
+    }
+    return nil, fmt.Errorf("loadPage: id %d: %v", id, err)
+  }
+  return p, nil
+}
+```
+
+Solution 2
 
 ```go
 func loadPage(id int64) (*Page, error) {
@@ -37,3 +55,4 @@ func loadPage(id int64) (*Page, error) {
   return &p, nil // before: return p, nil
 }
 ```
+

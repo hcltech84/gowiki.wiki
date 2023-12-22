@@ -7,7 +7,6 @@ What causes this error?
 ```go
 func loadPage(id int64) (*Page, error) {
   var p *Page
-  // Query page by id
   row := db.QueryRow("SELECT id, title, body, author FROM page WHERE id = ?", id)
   err := row.Scan(p.ID, p.Title, p.Body, p.Author) // runtime error: invalid memory address or nil pointer dereference
   if err != nil {
@@ -27,7 +26,6 @@ Solution
 ```go
 func loadPage(id int64) (*Page, error) {
   var p Page // before: var p *Page
-  // Query page by id
   row := db.QueryRow("SELECT id, title, body, author FROM page WHERE id = ?", id)
   err := row.Scan(&p.ID, &p.Title, &p.Body, &p.Author) // before: err := row.Scan(p.ID, p.Title, p.Body, p.Author)
   if err != nil {

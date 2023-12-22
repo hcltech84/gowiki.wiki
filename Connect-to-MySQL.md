@@ -1,16 +1,10 @@
-# Step 1: Export environment variables
+# Export environment variables
 
 To connect to MySQL, we'll need to export the following environment variables
 
 ```bash
 export DBUSER="root"
 export DBPASS="secret"
-```
-
-# Step 2: Write code
-
-```go
-var db *sql.DB
 ```
 
 # Extra information

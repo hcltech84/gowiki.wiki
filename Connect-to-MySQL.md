@@ -1,4 +1,11 @@
-# What is a database handle
+## Export environment variables
+
+```bash
+export DBUSER="root"
+export DBPASS="secret"
+```
+
+## What is a database handle
 
 The database/sql package simplifies database access by reducing the need for you to manage database connections.
 

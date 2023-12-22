@@ -9,7 +9,7 @@ func loadPage(id int64) (*Page, error) {
   var p *Page
   row := db.QueryRow("SELECT id, title, body, author FROM page WHERE id = ?", id)
   err := row.Scan(p.ID, p.Title, p.Body, p.Author) // runtime error: invalid memory address or nil pointer dereference
-  // err := row.Scan(&p.ID, &p.Title, &p.Body, &p.Author) // same error
+//err := row.Scan(&p.ID, &p.Title, &p.Body, &p.Author) // same error
   if err != nil {
     if err == sql.ErrNoRows {
       return nil, fmt.Errorf("loadPage: No page with id %d", id)

@@ -4,7 +4,7 @@
 
 Error message: `runtime error: invalid memory address or nil pointer dereference`
 
-### What causes this error?
+What causes this error?
 
 ```go
 func loadPage(id int64) (*Page, error) {
@@ -22,13 +22,9 @@ func loadPage(id int64) (*Page, error) {
 }
 ```
 
-### Error explanation
+Error explanation: This error means the variable `p` is a `nil` pointer.
 
-This error means the variable `p` is a `nil` pointer.
-
-### Solution
-
-The following code works:
+Solution
 
 ```go
 func loadPage(id int64) (*Page, error) {

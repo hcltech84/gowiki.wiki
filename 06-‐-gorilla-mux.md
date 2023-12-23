@@ -1,6 +1,4 @@
-# gorilla/mux
-
-## Examples
+# Examples
 
 ```go
 import (
@@ -40,6 +38,6 @@ func ArticlesCategoryHandler(w http.ResponseWriter, r *http.Request) {
 
 This is all you need to know about basic usage.
 
-## Reference
+# Reference
 
 - Main: https://pkg.go.dev/github.com/gorilla/mux#section-readme
